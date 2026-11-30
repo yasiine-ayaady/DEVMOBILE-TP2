@@ -1,12 +1,13 @@
 import { StyleSheet, Text, View, Image, FlatList, useWindowDimensions, ScrollView, Pressable } from 'react-native';
-import products from '../data/products';
+import { useSelector } from 'react-redux';
 
 const ProductDetailsScreen = () => {
-  const product = products[0];
+  const product = useSelector((state) => state.products.selectedProduct);
   const { width } = useWindowDimensions();
+
   const addToCart = () => {
-    console.warn('Add to cart');
-  }
+    console.warn('add to cart');
+  };
 
   return (
     <View>
@@ -26,7 +27,7 @@ const ProductDetailsScreen = () => {
           <Text style={styles.description}>{product.description}</Text>
         </View>
       </ScrollView>
-      <Pressable  onPress ={addToCart} style={styles.button}>
+      <Pressable onPress={addToCart} style={styles.button}>
         <Text style={styles.buttonText}>Add to cart</Text>
       </Pressable>
     </View>
@@ -48,7 +49,7 @@ const styles = StyleSheet.create({
     marginVertical: 10,
     fontSize: 8,
     lineHeight: 30,
-    fontWeight: '300'
+    fontWeight: '300',
   },
   button: {
     position: 'absolute',
@@ -58,13 +59,13 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     padding: 20,
     borderRadius: 100,
-    alignItems: 'center'
+    alignItems: 'center',
   },
   buttonText: {
     color: 'white',
     fontWeight: '500',
     fontSize: 16,
-  }
+  },
 });
 
 export default ProductDetailsScreen;
