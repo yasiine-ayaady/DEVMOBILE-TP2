@@ -1,30 +1,40 @@
 import { FlatList, View, StyleSheet, Text, Pressable } from 'react-native';
-import cart from '../data/Cart';
+import { useSelector } from 'react-redux';
 import CartListItem from '../components/CartListItem';
 
-const ShoppingCartTotals = () => (
-  <View style={styles.totalsContainer}>
-    <View style={styles.row}>
-      <Text style={styles.text}>Subtotal</Text>
-      <Text style={styles.text}>410.00 US$</Text>
+const ShoppingCartTotals = () => {
+  const items = useSelector(state => state.cart.items);
+  const subtotal = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const delivery = 10;
+  const total = subtotal + delivery;
+
+  return (
+    <View style={styles.totalsContainer}>
+      <View style={styles.row}>
+        <Text style={styles.text}>Subtotal</Text>
+        <Text style={styles.text}>{subtotal.toFixed(2)} US$</Text>
+      </View>
+      <View style={styles.row}>
+        <Text style={styles.text}>Delivery</Text>
+        <Text style={styles.text}>{delivery.toFixed(2)} US$</Text>
+      </View>
+      <View style={styles.row}>
+        <Text style={styles.textBold}>Total</Text>
+        <Text style={styles.textBold}>{total.toFixed(2)} US$</Text>
+      </View>
     </View>
-    <View style={styles.row}>
-      <Text style={styles.text}>Delivery</Text>
-      <Text style={styles.text}>10.00 US$</Text>
-    </View>
-    <View style={styles.row}>
-      <Text style={styles.textBold}>Total</Text>
-      <Text style={styles.textBold}>420.00 US$</Text>
-    </View>
-  </View>
-);
+  );
+};
 
 const ShoppingCart = () => {
+  const items = useSelector(state => state.cart.items);
+
   return (
     <>
       <FlatList
-        data={cart}
+        data={items}
         renderItem={({ item }) => <CartListItem cartItem={item} />}
+        keyExtractor={(item) => item.product.id}
         ListFooterComponent={ShoppingCartTotals}
       />
       <Pressable style={styles.button}>

@@ -1,16 +1,19 @@
 import { StyleSheet, Text, View, Image, FlatList, useWindowDimensions, ScrollView, Pressable } from 'react-native';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { cartSlice } from '../store/cartSlice';
 
 const ProductDetailsScreen = () => {
   const product = useSelector((state) => state.products.selectedProduct);
   const { width } = useWindowDimensions();
+  const dispatch = useDispatch();
 
   const addToCart = () => {
-    console.warn('add to cart');
+    dispatch(cartSlice.actions.addToCart(product));
+    console.warn('Product added to cart!');
   };
 
   return (
-    <View>
+    <View style={{ flex: 1 }}>
       <ScrollView>
         <FlatList
           data={product.images}

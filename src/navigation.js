@@ -15,10 +15,10 @@ const Navigation = () => {
                 <Stack.Screen
                     name="Products"
                     component={ProductsScreen}
-                    options={({ navigation }) => ({  
+                    options={({ navigation }) => ({
                         headerRight: () => (
                             <Pressable
-                                onPress={() => navigation.navigate('Cart')} 
+                                onPress={() => navigation.navigate('Cart')}
                                 style={{ flexDirection: 'row' }}
                             >
                                 <FontAwesome5 name="shopping-cart" size={18} color="gray" />
@@ -30,7 +30,7 @@ const Navigation = () => {
                 <Stack.Screen
                     name="Product Detail"
                     component={ProductDetailsScreen}
-                    options={{ presentation: 'fullScreenModal' }}
+                    options={{ presentation: 'modal' }}
                 />
                 <Stack.Screen name="Cart" component={ShoppingCart} />
             </Stack.Navigator>
